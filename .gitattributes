@@ -1,0 +1,9 @@
+# Preserve Unity project files as exported by the editor
+/Assets/** -text
+/ProjectSettings/** -text
+/Packages/** -text
+*.png binary
+*.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.txt -text

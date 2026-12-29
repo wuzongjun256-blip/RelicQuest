@@ -1,0 +1,21 @@
+《遗迹寻宝》五关版  v1.2   Unity 工程
+
+在 Unity Hub 里选择同时包含 Assets、Packages 和 ProjectSettings 的工程根目录，使用 Unity 2022.3.62f3c1 打开。首次打开会自动重建 Library。
+双击 Assets/Scenes/RelicQuest.unity 后点击播放，在 Game 窗口按 1 至 5 进入对应关卡。五关由同一场景中的 Relic Quest 对象载入。F 贴合窗口仅在 Windows 独立版可用。
+在编辑器上方选择 Relic Quest > Build Windows x64。默认输出 Build/Windows/RelicQuest_v1_2.exe。请保留同级文件。发行版和旧版分目录，存档也独立。
+
+关卡修改
+打开 Assets/Scripts/RelicLevels.cs，找到关卡名称。每个字符串为一行，保持方形布局和外墙。左上角为 (0,0)，向右 x 增大，向下 y 增大。
+# 代表墙，. 为普通地面，S 是入口，A 是石印，D 是石门，C 是宝箱。B 是选收的徽记，P 是自动生效的尘瓶。
+T 是日月盘，U 是日门，M 是月门，O 是一对双向传送阵。K 是石块起点，W 是承重板，^ 为地刺。若有推石玩法，需各放一个 K 和 W。传送阵应成对放置。
+各关地图后面的整数是守卫移动一次所需的行动数。每组坐标为一名守卫的折返路线，放在相邻普通通路上。不要把巡逻线放在推石路径上。
+前三关格局沿用 v1.1。第四关引入日月门和传送。第五关同时要求石印点亮和承重板受压。地刺按行动后的步数除以五的余数判定，余数 0、1、2 安全，3、4 危险。
+
+脚本分工
+RelicGame.cs 负责键盘输入、关卡切换、动作撤销、指路时长和本机通关记录。
+RelicBoard.cs 处理行走、推石、传送、门、守卫和地刺，撤销使用每次有效行动前的状态。
+RelicCompass.cs 复制棋盘状态推演路线，考虑时机与机关。按 E 仅展示接下来至多三次行动。
+RelicInterface.cs、RelicMenus.cs 分别绘制游戏界面和五关选择、帮助与记录页面。
+RelicMaze.cs 从美术图集取样，按地格绘制玩家、守卫和机关。RelicMechanisms.cs 在运行时绘制新机关图标。
+RelicWindow.cs 处理 Windows 版的方形窗口。RelicSound.cs 在运行时合成环境音、主菜单及五关旋律和交互音效。
+Assets/Resources/Art 保留四张美术原图。Assets/Editor/RelicBuild.cs 管理版本、场景和 Windows 64 位构建。
